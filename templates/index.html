@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Stark IDE Pro - Monetized</title>
+    <style>
+        :root { --bg: #1e1e1e; --side: #252526; --blue: #007acc; }
+        body { margin: 0; background: var(--bg); color: #ccc; font-family: sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* МИНИ-РЕКЛАМА (ВСЕГДА ТУТ) */
+        .mini-ad { 
+            background: #fff; color: #000; padding: 5px; text-align: center; 
+            font-size: 12px; font-weight: bold; border-bottom: 2px solid orange;
+            cursor: pointer;
+        }
+
+        /* ПОЛНОЭКРАННАЯ РЕКЛАМА (КАЖДЫЕ 2 МИН) */
+        #adOverlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;
+        }
+        .ad-box { background: white; color: black; padding: 30px; border-radius: 10px; text-align: center; border: 5px solid orange; }
+
+        .workspace { display: flex; flex: 1; }
+        .sidebar { width: 220px; background: var(--side); border-right: 1px solid #000; padding: 10px; }
+        textarea { flex: 1; background: var(--bg); color: #d4d4d4; border: none; padding: 20px; font-size: 16px; outline: none; font-family: monospace; }
+        
+        .premium-btn { background: #ff9800; color: black; border: none; padding: 10px; width: 100%; cursor: pointer; margin-top: 10px; font-weight: bold; border-radius: 5px; }
+        .status-bar { background: var(--blue); height: 22px; font-size: 12px; display: flex; align-items: center; padding: 0 10px; justify-content: space-between; }
+    </style>
+</head>
+<body>
+
+<div class="mini-ad" onclick="payInfo()">
+    🔥 АКЦИЯ: PREMIUM AGENT MODE ВСЕГО ЗА 1$ (Карта: 4196720097907264) 🔥
+</div>
+
+<div id="adOverlay">
+    <div class="ad-box">
+        <h2 style="color: #ff5722">⚠️ РЕКЛАМНАЯ ПАУЗА</h2>
+        <p>Чтобы убрать рекламу, поддержите проект Stark Academy.</p>
+        <p>Перевод 1$ на: <b>4196720097907264</b></p>
+        <button id="closeAdBtn" style="padding: 10px 20px; cursor: pointer;" disabled>Ждите 5 сек...</button>
+    </div>
+</div>
+
+<div class="workspace">
+    <div class="sidebar">
+        <div style="font-size: 11px; opacity: 0.6;">EXPLORER</div>
+        <div style="margin-top: 15px; font-size: 14px; color: #519aba;">📄 main.py</div>
+        
+        <div style="margin-top: 50px; background: #333; padding: 10px; border-radius: 5px; border-left: 3px solid #ff9800;">
+            <small>STARK PREMIUM</small><br>
+            <b>AI JARVIS: ВЫКЛ</b><br>
+            <button class="premium-btn" onclick="payInfo()">КУПИТЬ ЗА 1$</button>
+        </div>
+    </div>
+    <textarea id="editor" placeholder="# Начните кодить здесь..."></textarea>
+</div>
+
+<div class="status-bar">
+    <span>Ready</span>
+    <span>Card: 4196720097907264</span>
+</div>
+
+<script>
+    function launchAd() {
+        const overlay = document.getElementById('adOverlay');
+        const btn = document.getElementById('closeAdBtn');
+        overlay.style.display = 'flex';
+        let timer = 5;
+        btn.disabled = true;
+        let interval = setInterval(() => {
+            timer--;
+            btn.innerText = `Закрыть через ${timer}с...`;
+            if (timer <= 0) {
+                clearInterval(interval);
+                btn.disabled = false;
+                btn.innerText = "ВЕРНУТЬСЯ К КОДУ";
+            }
+        }, 1000);
+        btn.onclick = () => { overlay.style.display = 'none'; };
+    }
+
+    // Реклама каждые 2 минуты
+    setInterval(launchAd, 120000);
+
+    function payInfo() {
+        alert("💰 Донат за Premium ($1):\n\nПереведите сумму на карту: 4196720097907264\nПосле оплаты ваш аккаунт будет активирован!");
+    }
+</script>
+</body>
+</html>
+

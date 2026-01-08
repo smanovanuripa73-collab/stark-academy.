@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Stark IDE Pro - VS Code Mode</title>
+    <style>
+        :root { --bg: #1e1e1e; --side: #252526; --blue: #007acc; --text: #cccccc; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        /* Стили для всплывающей рекламы */
+        #adOverlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center;
+            flex-direction: column; text-align: center;
+        }
+        .ad-content { background: white; color: black; padding: 30px; border-radius: 8px; width: 300px; }
+        .close-ad { margin-top: 15px; padding: 8px; cursor: pointer; background: #ddd; border: none; width: 100%; }
+
+        header { background: #3c3c3c; padding: 5px 15px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+        .workspace { display: flex; flex: 1; overflow: hidden; }
+        .sidebar { width: 220px; background: var(--side); border-right: 1px solid #000; padding: 10px; }
+        textarea { flex: 1; background: var(--bg); color: #d4d4d4; border: none; padding: 15px; font-family: 'Consolas', monospace; font-size: 14px; outline: none; }
+        
+        .status-bar { background: var(--blue); color: white; height: 22px; font-size: 12px; display: flex; align-items: center; padding: 0 10px; }
+        .btn-pay { background: #4CAF50; color: white; border: none; padding: 8px; width: 100%; margin-top: 10px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="adOverlay">
+    <div class="ad-content">
+        <h3>🚀 РЕКЛАМА</h3>
+        <p>Хотите убрать рекламу и включить ИИ-помощника?</p>
+        <p><b>Цена: 1$</b></p>
+        <button id="closeBtn" class="close-ad" disabled>Подождите 5с...</button>
+    </div>
+</div>
+
+<header>
+    <div>Stark Academy | VS Code Web</div>
+    <button onclick="login()" style="background:#db4437; color:white; border:none; padding:2px 10px;">Login with Gmail</button>
+</header>
+
+<div class="workspace">
+    <div class="sidebar">
+        <div style="font-size: 11px; margin-bottom: 10px;">EXPLORER</div>
+        <div style="font-size: 13px; color: #888;">> projects</div>
+        <div style="padding-left: 10px; font-size: 13px;">📄 main.py</div>
+        
+        <hr style="border: 0.5px solid #444; margin: 20px 0;">
+        
+        <div style="background: #333; padding: 10px; border-radius: 4px; font-size: 11px;">
+            <b>PREMIUM ДОСТУП</b><br>
+            - Нет рекламы каждые 2 мин<br>
+            - ИИ Агент (Jarvis Mode)<br>
+            - Сохранение в Облако<br>
+            <p>Перевод на карту:<br><b>4196720097907264</b></p>
+            <button class="btn-pay" onclick="pay()">КУПИТЬ ЗА 1$</button>
+        </div>
+    </div>
+    <textarea id="editor" placeholder="Напишите код на Python..."></textarea>
+</div>
+
+<div class="status-bar">
+    <span>Ln 1, Col 1 | UTF-8 | Python</span>
+</div>
+
+<script>
+    let isPremium = false;
+
+    // Таймер рекламы: каждые 2 минуты (120 000 мс)
+    setInterval(() => {
+        if (!isPremium) {
+            showAd();
+        }
+    }, 120000);
+
+    function showAd() {
+        const overlay = document.getElementById('adOverlay');
+        const btn = document.getElementById('closeBtn');
+        overlay.style.display = 'flex';
+        
+        let timeLeft = 5;
+        btn.disabled = true;
+        
+        let countdown = setInterval(() => {
+            timeLeft--;
+            btn.innerText = `Закрыть через ${timeLeft}с...`;
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                btn.disabled = false;
+                btn.innerText = "ЗАКРЫТЬ РЕКЛАМУ";
+                btn.style.background = "#4CAF50";
+                btn.style.color = "white";
+            }
+        }, 1000);
+
+        btn.onclick = () => { overlay.style.display = 'none'; };
+    }
+
+    function pay() {
+        alert("Инструкция отправлена! Переведите 1$ на 4196720097907264 и пришлете скриншот в чат.");
+        // После проверки можно вручную ставить isPremium = true;
+    }
+
+    function login() {
+        alert("Вход через Google... Теперь ваш прогресс в безопасности.");
+    }
+</script>
+
+</body>
+</html>
+
